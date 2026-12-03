@@ -1,41 +1,45 @@
 # Call Centre Dashboard using Power BI
 
-A business intelligence portfolio project originally uploaded in December 2023, exploring how Microsoft Power BI can support call centre performance monitoring and operational reporting.
+## Project overview
 
-## Business objective
+A business intelligence portfolio project originally uploaded in December 2023, focused on call centre operations, customer satisfaction and agent performance. The supplied PwC Forage Power BI Task 2 report and dataset provide a closely related reference for the analytical scope described below.
 
-Call centre managers need a clear view of customer demand, service delivery and agent performance. A dashboard brings operational information into one reporting interface, helping managers identify patterns, investigate service issues and make informed decisions about staffing and customer support.
+## Business objectives
 
-## Analytical questions
+- Monitor customer demand and call handling performance.
+- Understand answered and missed calls and issue resolution.
+- Compare agent workloads, response times and customer satisfaction.
+- Identify patterns in call topics and demand throughout the day to inform operational decisions.
 
-The following are useful questions when reviewing call centre data:
+## Reference dataset
 
-- How does call volume vary over time?
-- What proportion of calls are answered or abandoned?
-- How quickly are customers connected to an agent?
-- How does handling time vary across agents or call categories?
-- Where could service quality and resource allocation be improved?
+The supplied Call Center Data worksheet contains call identifiers, agents, dates, times, topics, answered status, resolution status, speed of answer in seconds, average talk duration and satisfaction ratings.
 
-These are suggested analytical questions, not a verified inventory of the measures implemented in the report.
+## Dashboard design (supplied reference)
 
-## Tools and project files
-
-- **Microsoft Power BI Desktop:** dashboard authoring and interactive business reporting.
-- [`call centre.pbix`](call%20centre.pbix): original Power BI report file.
-
-## How to view the dashboard
-
-1. Download the PBIX file from this repository.
-2. Install Microsoft Power BI Desktop on Windows if required.
-3. Open the downloaded file and explore the report pages and available filters.
-4. To inspect the underlying model, review the tables, relationships and measures in Power BI Desktop. Check data source settings before attempting a refresh; the original source may not be accessible on another computer.
+| Reporting area | Visual approach |
+| --- | --- |
+| Operational overview | KPI cards for total calls, agents, answered calls, resolved issues, answer speed and call duration |
+| Customer experience | Customer satisfaction gauge |
+| Call distribution | Pie chart for answered status and column charts by topic and agent |
+| Demand patterns | Line chart showing calls by time |
+| Agent performance | Comparison table covering call counts, answered calls, resolved issues, duration, satisfaction and answer percentage |
+| Interactive analysis | Agent, month and day slicers |
 
 ## Business applications
 
-Call centre reporting can support management information (MI), workforce planning, service-level monitoring and customer experience improvement. Comparing demand with service performance can help teams prioritise operational investigations rather than relying on isolated figures.
+This reporting approach supports management information (MI), workforce planning, service monitoring and customer experience analysis. Managers can investigate demand patterns and compare operational indicators across agents and call topics before making staffing or service improvement decisions.
 
-## Scope and limitations
+## Tools and viewing instructions
 
-The original PBIX is preserved. The source dataset, exact KPI definitions, data refresh requirements and numerical findings have not been independently verified for this documentation update. No performance results are claimed.
+- Microsoft Power BI Desktop
+- Excel (reference dataset format)
+- [`call centre.pbix`](call%20centre.pbix): original report in this repository
 
-README expanded with AI assistance in December 2026.
+Download the PBIX file and open it in Power BI Desktop on Windows. Explore the report pages, filters, data model and measures. Check data source settings before refreshing, as original source paths may not be available locally.
+
+## Attribution and limitations
+
+The documentation draws on a user-supplied PwC Forage Power BI Task 2 reference archive. The reference PBIX layout and Excel column headings were inspected; the original repository PBIX was not independently opened or verified to contain identical visuals or measures. The reference archive is not included in this repository. KPI aggregation definitions and numerical results have not been validated. No measured business improvements are claimed.
+
+Original report preserved; README updated with AI assistance in December 2026.
