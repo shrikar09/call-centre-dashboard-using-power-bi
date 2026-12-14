@@ -1,5 +1,9 @@
 # Call Centre Dashboard using Power BI
 
+**[Open live demo · Contact Centre Capacity Planner](https://contact-centre-capacity-planner.vercel.app/)**
+
+Change call volume, handling time, occupancy and shrinkage to estimate staffing for one interval.
+
 ## Project overview
 
 A business intelligence portfolio project originally uploaded in December 2023, focused on call centre operations, customer satisfaction and agent performance. The supplied PwC Forage Power BI Task 2 report and dataset provide a closely related reference for the analytical scope described below.
