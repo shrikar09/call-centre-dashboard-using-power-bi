@@ -4,6 +4,10 @@
 
 A business intelligence portfolio project originally uploaded in December 2023, focused on call centre operations, customer satisfaction and agent performance. The supplied PwC Forage Power BI Task 2 report and dataset provide a closely related reference for the analytical scope described below.
 
+## Interactive staffing demo
+
+[View the capacity planner source](docs/index.html), or download and open the file in a browser. Adjust offered calls, handling time, occupancy and shrinkage to estimate staffing for a single interval. Scenario inputs are illustrative and the estimate is workload-based.
+
 ## Business objectives
 
 - Monitor customer demand and call handling performance.
@@ -43,3 +47,7 @@ Download the PBIX file and open it in Power BI Desktop on Windows. Explore the r
 The documentation draws on a user-supplied PwC Forage Power BI Task 2 reference archive. The reference PBIX layout and Excel column headings were inspected; the original repository PBIX was not independently opened or verified to contain identical visuals or measures. The reference archive is not included in this repository. KPI aggregation definitions and numerical results have not been validated. No measured business improvements are claimed.
 
 Original report preserved; README updated with AI assistance in December 2026.
+
+## Deploy on Vercel
+
+Import this GitHub repository into Vercel and deploy from the repository root. The checked-in configuration serves the static app from `docs/`. No environment variables are required.

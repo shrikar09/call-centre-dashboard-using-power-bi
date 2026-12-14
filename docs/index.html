@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Centre Capacity Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f3;color:#15302f;font:16px/1.65 system-ui,sans-serif}header{background:#133b38;color:white;padding:2rem max(1rem,calc((100% - 54rem)/2))}header h1{margin:0;font-size:clamp(1.8rem,5vw,3rem);line-height:1.1}header p{margin-bottom:0}main{max-width:56rem;margin:auto;padding:1rem}section{padding:1.3rem;background:#fff;border-radius:1rem;margin:1rem 0;border:1px solid #d6e3df}h2{margin-top:0}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}label{display:grid;gap:.25rem}input,button{font:inherit;padding:.5rem .65rem;border-radius:.4rem}input{width:100%;border:1px solid #768d87}button{background:#126557;color:#fff;border:0;cursor:pointer;align-self:end}dl{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin-bottom:0}dd{margin:0;font-weight:700}output{display:block}
+</style>
+<header><h1>Contact Centre Capacity Planner</h1><p>Estimate how many agents to schedule for a demand interval.</p></header>
+<main>
+<section><h2>Staffing scenario</h2><p>The starting values are illustrative. Adjust them for your own scenario.</p>
+<form id="scenario">
+<label>Offered calls<input name="calls" type="number" min="0" max="100000" step="1" value="120" required></label>
+<label>Average handling time (seconds)<input name="aht" type="number" min="1" max="86400" step="1" value="300" required></label>
+<label>Interval (minutes)<input name="interval" type="number" min="1" max="1440" step="1" value="30" required></label>
+<label>Target occupancy (%)<input name="occupancy" type="number" min="1" max="100" value="85" required></label>
+<label>Shrinkage (%)<input name="shrinkage" type="number" min="0" max="99" value="20" required></label>
+<button type="submit">Calculate staffing</button>
+</form></section>
+<section><h2>Estimated staffing</h2><output id="result" aria-live="polite"></output></section>
+<section><h2>How the estimate works</h2><p>Offered calls × handling time gives the workload. Divide by the interval length and target occupancy to estimate the number of available agents, then divide by the share of scheduled time available after shrinkage. Round up at both staffing steps.</p><p>Use this estimate as a capacity floor for planning. Queue variability, abandonment and service-level targets require a queueing model or simulation.</p></section>
+</main>
+<script>
+function staffing(calls, aht, interval, occupancy, shrinkage) {
+  const workload = calls * aht / 60;
+  const available = Math.ceil(workload / interval * 100 / occupancy);
+  const scheduled = Math.ceil(available * 100 / (100 - shrinkage));
+  return { workload, available, scheduled };
+}
+const form = document.getElementById("scenario");
+const output = document.getElementById("result");
+function render() {
+  const keys = ["calls", "aht", "interval", "occupancy", "shrinkage"];
+  const { workload, available, scheduled } = staffing(...keys.map(key => form.elements[key].valueAsNumber));
+  const list = document.createElement("dl");
+  for (const [label, value] of [["Workload (agent-minutes)", workload.toFixed(1)], ["Available agents", available], ["Scheduled agents", scheduled]]) {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const detail = document.createElement("dd");
+    detail.textContent = value;
+    list.append(term, detail);
+  }
+  output.replaceChildren(list);
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  render();
+});
+render();
+</script>
+</html>
