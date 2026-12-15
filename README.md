@@ -8,6 +8,17 @@ Change call volume, handling time, occupancy and shrinkage to estimate staffing 
 
 A business intelligence portfolio project originally uploaded in December 2023, focused on call centre operations, customer satisfaction and agent performance. The supplied PwC Forage Power BI Task 2 report and dataset provide a closely related reference for the analytical scope described below.
 
+## Reporting and planning workflow
+
+```mermaid
+flowchart TD
+  A["Call Center Data worksheet"] --> B["Power BI dashboard"]
+  B --> C["Demand, service and satisfaction metrics"]
+  D["Illustrative workload assumptions"] --> E["Capacity planner staffing estimate"]
+```
+
+The dashboard summarises historical performance. The separate planner estimates staffing from assumptions entered by the viewer.
+
 ## Interactive staffing demo
 
 [View the capacity planner source](docs/index.html), or download and open the file in a browser. Adjust offered calls, handling time, occupancy and shrinkage to estimate staffing for a single interval. Scenario inputs are illustrative and the estimate is workload-based.
