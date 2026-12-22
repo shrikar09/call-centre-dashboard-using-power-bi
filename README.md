@@ -23,6 +23,12 @@ The dashboard summarises historical performance. The separate planner estimates 
 
 [View the capacity planner source](docs/index.html), or download and open the file in a browser. Adjust offered calls, handling time, occupancy and shrinkage to estimate staffing for a single interval. Scenario inputs are illustrative and the estimate is workload-based.
 
+### Check the standard interval
+
+Select **Standard interval** to reproduce the estimate. In 30 minutes, 120 offered calls at 300 seconds per call create 600 agent-minutes of work. At 85% occupancy, each available agent can handle 25.5 minutes of that workload, so the planner rounds up to **24 available agents**. Allowing for 20% shrinkage means scheduling **30 agents**.
+
+Use this as a workload-based staffing floor. The calculation does not estimate wait times or the percentage of calls answered within a service target.
+
 ## Business objectives
 
 - Monitor customer demand and call handling performance.
